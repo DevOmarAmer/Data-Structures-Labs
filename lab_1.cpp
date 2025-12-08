@@ -24,6 +24,7 @@ public:
     void setName(char *n) { strcpy(name, n); }
     char *getName() { return name; }
 
+
     void fillEmployee()
     {
         char temp[100];
@@ -229,7 +230,7 @@ int DoubleLinkedList::deleteNode(int loc)
     ptr = pHead;
     if (pHead == NULL)
     {
-        cout << "This list is empty\n";
+        cout << "This list is already empty\n";
         return 0;
     }
     else
@@ -237,46 +238,88 @@ int DoubleLinkedList::deleteNode(int loc)
         if (loc == 0) // delete first node
         {
             ptr = pHead;
-            pHead = pHead->next;
-            if (pHead != NULL)
+            if (pHead == pTail) // only one node
+            {
+                pHead = pTail = NULL;
+            }
+            else // more than one node
+            {
+                pHead = pHead->next;
                 pHead->prev = NULL;
-            else
-                pTail = NULL;
+            }
             delete ptr;
-            deleted = 1;
-        }
-        else // delete in the middle or last
+            deleted = 1; 
+        }else // delete in the middle or last
         {
-            for (int i = 0; i < loc - 1 && ptr; i++)
+            for (int i = 0; i < loc && ptr != NULL; i++)
             {
                 ptr = ptr->next;
             }
-            
-            if (ptr == NULL || ptr->next == NULL)
-            {
-                cout << "Invalid location\n";
-                deleted = 0;
+            if (ptr != NULL){ // exist node to delete
+                if (ptr == pTail) 
+                /*
+                // next node is the last node
+                 and this node not the only node and there are many nodes
+                if it only on node the code will excute the first if where loc ==0
+                */
+                {
+                    ptr->prev->next = NULL; 
+                    pTail = ptr->prev;
+                    delete ptr;
+                    deleted = 1;
+                }else // delete in the middle
+                {
+                    ptr->prev->next = ptr->next; 
+                    ptr->next->prev = ptr->prev;
+                    delete ptr;
+                    deleted = 1;
+                }
             }
-            else if (ptr->next == pTail) // next node is the last node, so we delete it
-            {
-                Node *nodeToDelete = ptr->next;
-                ptr->next = nodeToDelete->next;
-                if (nodeToDelete->next != NULL)
-                    nodeToDelete->next->prev = ptr;
-                else
-                    pTail = ptr;
-                delete nodeToDelete;
-                deleted = 1;
-            }
-            else // delete in the middle
-            {
-                Node *nodeToDelete = ptr->next;
-                ptr->next = nodeToDelete->next;
-                nodeToDelete->next->prev = ptr;
-                delete nodeToDelete;
-                deleted = 1;
-            }
+
         }
+        //  if (loc == 0) // delete first node
+        // {
+        //     ptr = pHead;
+        //     pHead = pHead->next;
+        //     if (pHead != NULL)
+        //         pHead->prev = NULL;
+        //     else
+        //         pTail = NULL;
+        //     delete ptr;
+        //     deleted = 1;
+        // }
+        // else // delete in the middle or last
+        // {
+        //     for (int i = 0; i < loc - 1 && ptr; i++)
+        //     {
+        //         ptr = ptr->next;
+        //     }
+            
+        //     if (ptr == NULL || ptr->next == NULL)
+        //     {
+        //         cout << "Invalid location\n";
+        //         deleted = 0;
+        //     }
+        //     else if (ptr->next == pTail) // next node is the last node, so we delete it
+        //     {
+        //         Node *nodeToDelete = ptr->next;
+        //         ptr->next = nodeToDelete->next;
+        //         if (nodeToDelete->next != NULL)
+        //             nodeToDelete->next->prev = ptr;
+        //         else
+        //             pTail = ptr;
+        //         delete nodeToDelete;
+        //         deleted = 1;
+        //     }
+        //     else // delete in the middle
+        //     {
+        //         Node *nodeToDelete = ptr->next;
+        //         ptr->next = nodeToDelete->next;
+        //         nodeToDelete->next->prev = ptr;
+        //         delete nodeToDelete;
+        //         deleted = 1;
+        //     }
+        // }
     }
     return deleted;
 };
