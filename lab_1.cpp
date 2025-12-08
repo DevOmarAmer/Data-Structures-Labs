@@ -20,32 +20,32 @@ public:
     }
 
     void setId(int id) { this->id = id; }
-    int getId() { return id; }
+    int getId() const { return id; }
     void setName(char *n) { strcpy(name, n); }
-    char *getName() { return name; }
-
-
-    void fillEmployee()
-    {
-        char temp[100];
-
-        cout << "Enter ID: ";
-        cin >> id;
-        cin.ignore();
-
-        cout << "Enter Name (max 19 chars): ";
-        cin.getline(temp, sizeof(temp));
-
-        strncpy(name, temp, sizeof(name) - 1);
-        name[sizeof(name) - 1] = '\0';
-    }
-
-    void printEmployee() const
-    {
-        cout << "ID: " << id << "\n";
-        cout << "Name: " << name << "\n";
-    }
+    const char *getName() const { return name; }
 };
+
+void fillEmployee(Employee &emp)
+{
+    char temp[100];
+    int id;
+
+    cout << "Enter ID: ";
+    cin >> id;
+    cin.ignore();
+
+    cout << "Enter Name (max 19 chars): ";
+    cin.getline(temp, sizeof(temp));
+
+    emp.setId(id);
+    emp.setName(temp);
+}
+
+void printEmployee(const Employee &emp)
+{
+    cout << "ID: " << emp.getId() << "\n";
+    cout << "Name: " << emp.getName() << "\n";
+}
 
 class Node
 {
@@ -138,8 +138,6 @@ Node *DoubleLinkedList::searchByName(char name[])
  i will check if the linked list is empty
   or if there are linked list:
     i will check the if i will insert in the last or in the middle
-
-
 */
 int DoubleLinkedList::insert(int loc, Employee eData)
 {
@@ -216,7 +214,7 @@ void DoubleLinkedList::displayAll()
     while (ptr != NULL)
     {
         cout << "\n[Position " << index << "]\n";
-        ptr->data.printEmployee();
+        printEmployee(ptr->data);
         ptr = ptr->next;
         index++;
     }
@@ -348,7 +346,7 @@ int main()
         switch (choice)
         {
         case 1:
-            emp.fillEmployee();
+            fillEmployee(emp);
             list.addNode(emp);
             cout << emp.getName() << " added successfully\n";
             break;
@@ -362,7 +360,7 @@ int main()
 
             Node *result = list.searchById(id);
             if (result)
-                result->data.printEmployee();
+                printEmployee(result->data);
             else
                 cout << "ID not found\n";
             break;
@@ -376,7 +374,7 @@ int main()
 
             Node *result = list.searchByName(name);
             if (result)
-                result->data.printEmployee();
+                printEmployee(result->data);
             else
                 cout << "Name not found\n";
             break;
@@ -385,7 +383,7 @@ int main()
         case 4:
         {
             int loc;
-            emp.fillEmployee();
+            fillEmployee(emp);
             cout << "Enter location: ";
             cin >> loc;
             cin.ignore();
